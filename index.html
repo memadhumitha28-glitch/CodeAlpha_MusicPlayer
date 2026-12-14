@@ -1,0 +1,99 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#29202A">
+    <title>WAVORA | Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <header class="topbar">
+            <a href="#" class="brand">
+                <span class="brand-icon">♫</span>
+                <span>WAV<span class="brand-light">ORA</span></span>
+            </a>
+            <span class="status">YOUR PERSONAL MUSIC SPACE</span>
+        </header>
+
+        <main class="player-layout">
+
+            <section class="welcome">
+                <p class="eyebrow">A LITTLE MUSIC, A LITTLE MAGIC</p>
+                <h1>Find your<br><span>own rhythm.</span></h1>
+                <p class="welcome-text">
+                    Your favourite sounds, all in one place.
+                </p>
+            </section>
+
+            <section class="player-card">
+
+                <div class="artwork" id="album-art">
+                    <span class="art-symbol">♫</span>
+                    <span class="art-caption">NOW PLAYING</span>
+                </div>
+
+                <div class="track-info">
+                    <div>
+                        <p class="track-label">CURRENT TRACK</p>
+                        <h2 id="song-title">Select a song</h2>
+                        <p id="song-artist">Your music awaits</p>
+                    </div>
+                    <span class="heart">♡</span>
+                </div>
+
+                <div class="progress-section">
+                    <input type="range" id="progress"
+                        value="0" min="0" max="100">
+                    <div class="time-row">
+                        <span id="current-time">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="prev-btn">|◀</button>
+                    <button id="play-btn" class="play-button">▶</button>
+                    <button id="next-btn">▶|</button>
+                </div>
+
+                <div class="volume-section">
+                    <span>−</span>
+                    <input type="range" id="volume"
+                        min="0" max="1" step="0.01" value="0.7">
+                    <span>+</span>
+                </div>
+
+            </section>
+
+            <section class="playlist-section">
+                <div class="playlist-heading">
+                    <div>
+                        <p class="eyebrow">MADE FOR YOUR MOMENTS</p>
+                        <h2>Your playlist</h2>
+                    </div>
+                    <span id="song-count">03 TRACKS</span>
+                </div>
+
+                <div id="playlist" class="playlist"></div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Made with ♡ for music lovers.</p>
+            <p>WAVORA © 2026</p>
+        </footer>
+
+    </div>
+
+    <audio id="audio-player"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

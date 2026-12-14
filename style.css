@@ -1,0 +1,425 @@
+
+
+/* WAVORA - Music Player */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --bg: #21151d;
+    --card: #30212b;
+    --card-light: #3b2935;
+    --peach: #f2b99f;
+    --peach-light: #ffddc9;
+    --text: #fff4ee;
+    --muted: #b9a5ad;
+    --border: rgba(255, 221, 201, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 10%, #513040 0%, transparent 38%),
+        radial-gradient(ellipse at 90% 85%, #432333 0%, transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.app {
+    width: min(1120px, 90%);
+    margin: auto;
+    padding: 30px 0 20px;
+}
+
+/* Header */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.brand-icon {
+    color: var(--peach);
+    font-size: 30px;
+}
+
+.brand-light {
+    color: var(--peach);
+}
+
+.status,
+.eyebrow,
+.track-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+/* Main layout */
+
+.player-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    gap: 45px;
+    align-items: center;
+    padding: 65px 0;
+}
+
+.welcome {
+    grid-column: 1;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.12;
+    margin: 22px 0;
+    font-weight: 600;
+}
+
+.welcome h1 span {
+    color: var(--peach);
+    font-style: italic;
+}
+
+.welcome-text {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Player card */
+
+.player-card {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    background: linear-gradient(145deg, #3a2834, #2b1d27);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: 0 24px 65px rgba(0, 0, 0, 0.25);
+}
+
+.artwork {
+    width: 100%;
+    aspect-ratio: 1.35;
+    border-radius: 15px;
+    background:
+        radial-gradient(circle at 70% 25%, #f5c3a5 0%, transparent 18%),
+        radial-gradient(circle at 35% 70%, #9b526b 0%, transparent 40%),
+        linear-gradient(135deg, #63384d, #271b2a 75%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.artwork::before,
+.artwork::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255, 221, 201, 0.18);
+    border-radius: 50%;
+    width: 220px;
+    height: 220px;
+}
+
+.artwork::after {
+    width: 300px;
+    height: 300px;
+}
+
+.art-symbol {
+    font-size: 85px;
+    color: var(--peach-light);
+    z-index: 1;
+}
+
+.art-caption {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--peach-light);
+    z-index: 1;
+}
+
+/* Track details */
+
+.track-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0;
+}
+
+.track-label {
+    font-size: 9px;
+    margin-bottom: 9px;
+}
+
+.track-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.track-info p:last-child {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.heart {
+    font-size: 27px;
+    color: var(--peach);
+}
+
+/* Progress */
+
+.progress-section input,
+.volume-section input {
+    width: 100%;
+    accent-color: var(--peach);
+    cursor: pointer;
+}
+
+.time-row {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* Controls */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    margin: 25px 0;
+}
+
+.controls button {
+    background: transparent;
+    border: none;
+    color: var(--peach-light);
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.controls button:hover {
+    color: white;
+    transform: scale(1.12);
+}
+
+.controls .play-button {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--peach);
+    color: #38232c;
+    font-size: 22px;
+    display: grid;
+    place-items: center;
+}
+
+.play-button:hover {
+    background: var(--peach-light);
+}
+
+.volume-section {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* Playlist */
+
+.playlist-section {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+}
+
+.playlist-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 20px;
+}
+
+.playlist-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-top: 8px;
+}
+
+#song-count {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.playlist {
+    display: grid;
+    gap: 10px;
+}
+
+.playlist-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 18px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.playlist-item:hover {
+    background: var(--card-light);
+    border-color: var(--border);
+}
+
+.playlist-item.active {
+    background: rgba(242, 185, 159, 0.09);
+    border-color: rgba(242, 185, 159, 0.3);
+}
+
+.song-number {
+    color: var(--peach);
+    font-size: 13px;
+}
+
+.song-details {
+    flex: 1;
+}
+
+.song-details h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.song-details p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.song-play {
+    color: var(--peach);
+    font-size: 14px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 700px) {
+
+    .app {
+        width: 90%;
+        padding-top: 22px;
+    }
+
+    .status {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .player-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 42px 0;
+    }
+
+    .welcome,
+    .player-card,
+    .playlist-section {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .welcome h1 {
+        font-size: 46px;
+    }
+
+    .player-card {
+        padding: 20px;
+    }
+
+    .art-symbol {
+        font-size: 65px;
+    }
+
+    .track-info h2 {
+        font-size: 21px;
+    }
+
+    .playlist-heading h2 {
+        font-size: 26px;
+    }
+
+    .controls {
+        gap: 28px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 360px) {
+    .status {
+        display: none;
+    }
+
+    .welcome h1 {
+        font-size: 39px;
+    }
+
+    .player-card {
+        padding: 15px;
+    }
+}
